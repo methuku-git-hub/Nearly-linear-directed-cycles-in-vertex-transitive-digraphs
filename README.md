@@ -1,15 +1,5 @@
 # Nearly linear directed cycles in vertex-transitive digraphs
 
-## Paper abstract
-
-**Paper authors:** Bowen Li and Abhishek Methuku.
-
-The search for Hamiltonian cycles in vertex-transitive graphs and digraphs is a classical problem at the interface of graph theory and group theory. Trotter and Erdős showed in 1978 that connected vertex-transitive digraphs need not be Hamiltonian. In light of this result, Alspach asked in 1981 whether their longest directed cycles can miss arbitrarily many vertices. Bucić, Hendrey, Mohar, Steiner and Yepremyan recently answered this question by constructing examples in which the longest directed cycle omits $(1-o(1))\log n$ vertices, and conjectured that the number omitted can be linear. We confirm their conjecture by constructing infinitely many connected vertex-transitive digraphs on $n$ vertices whose longest directed cycle omits at least $n/12$ vertices.
-
-We also prove that every connected vertex-transitive digraph on $n$ vertices contains a directed cycle of length $n^{1-o(1)}$. The proof uses a structural theorem of Tessera and Tointon to partition the vertices into equal-sized sets of small undirected diameter. For large parts, we join short directed paths while controlling their intersections. For small parts, we use the group structure of the quotient to construct a long cycle and choose the walks replacing its edges so that the resulting cycle has no repeated vertices.
-
-*Formalization scope:* The Lean formalization covers the near-linear cycle theorem; the paper’s construction of examples with a linear gap is outside its scope.
-
 **Bowen Li and Abhishek Methuku**
 
 **First publicly released: 24 October 2026**
@@ -18,6 +8,8 @@ We also prove that every connected vertex-transitive digraph on $n$ vertices con
 [Lean proof](directed-cycles-lean/DirectedCycles/Theorem15.lean) ·
 [Download](https://github.com/methuku-git-hub/Nearly-linear-directed-cycles-in-vertex-transitive-digraphs/releases/tag/v1.0.1) ·
 [Verification](#verification)
+
+## The mathematical statement
 
 Formalization of the theorem by Bowen Li and Abhishek Methuku showing that:
 
@@ -33,6 +25,49 @@ These are the manuscript conventions. The precise Lean definitions are in
 declaration is
 [`DirectedCycles.theorem_1_5`](directed-cycles-lean/DirectedCycles/Theorem15.lean).
 The full proof development is in [`directed-cycles-lean/`](directed-cycles-lean).
+
+
+### Exact Lean statement
+
+The following target definition appears inside the `DirectedCycles` namespace
+in [`Basic.lean`](directed-cycles-lean/DirectedCycles/Basic.lean):
+
+```lean
+def MainTheorem : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
+    ∀ D : Digraph (Fin n), Loopless D → Connected D → VertexTransitive D →
+      ∃ C : Cycle D, (n : ℝ) ^ (1 - ε) ≤ (C.length : ℝ)
+```
+
+The order threshold `n₀` is chosen after $\varepsilon$ and before both `n` and
+`D`. A `Digraph` is an arc relation; `Loopless`, `Connected`, `VertexTransitive`
+and `Cycle` have the meanings described above, and are defined in
+[`Basic.lean`](directed-cycles-lean/DirectedCycles/Basic.lean). The actual
+proof of the manuscript theorem is in
+[`DirectedCycles/Theorem15.lean`](directed-cycles-lean/DirectedCycles/Theorem15.lean):
+
+```lean
+theorem theorem_1_5 : MainTheorem :=
+  main_of_finite_structure finite_structural_input
+```
+
+For Palomar, the registered snapshot separately states the target in
+[its Challenge](https://github.com/methuku-git-hub/Nearly-linear-directed-cycles-in-vertex-transitive-digraphs/blob/16f43c7731a2d973e989c5e9006b62088dd3068d/directed-cycles-lean/Challenge.lean)
+with an intentional `sorry` placeholder for comparison. The actual proved
+Palomar declaration `DirectedCycles.nearly_linear_directed_cycles` is in the
+[registered Solution](https://github.com/methuku-git-hub/Nearly-linear-directed-cycles-in-vertex-transitive-digraphs/blob/16f43c7731a2d973e989c5e9006b62088dd3068d/directed-cycles-lean/Solution.lean),
+which derives it from `theorem_1_5`. These Challenge and Solution files belong
+to the registered snapshot; they are not present on the current `main` branch.
+
+## Paper abstract
+
+**Paper authors:** Bowen Li and Abhishek Methuku.
+
+The search for Hamiltonian cycles in vertex-transitive graphs and digraphs is a classical problem at the interface of graph theory and group theory. Trotter and Erdős showed in 1978 that connected vertex-transitive digraphs need not be Hamiltonian. In light of this result, Alspach asked in 1981 whether their longest directed cycles can miss arbitrarily many vertices. Bucić, Hendrey, Mohar, Steiner and Yepremyan recently answered this question by constructing examples in which the longest directed cycle omits $(1-o(1))\log n$ vertices, and conjectured that the number omitted can be linear. We confirm their conjecture by constructing infinitely many connected vertex-transitive digraphs on $n$ vertices whose longest directed cycle omits at least $n/12$ vertices.
+
+We also prove that every connected vertex-transitive digraph on $n$ vertices contains a directed cycle of length $n^{1-o(1)}$. The proof uses a structural theorem of Tessera and Tointon to partition the vertices into equal-sized sets of small undirected diameter. For large parts, we join short directed paths while controlling their intersections. For small parts, we use the group structure of the quotient to construct a long cycle and choose the walks replacing its edges so that the resulting cycle has no repeated vertices.
+
+*Formalization scope:* The Lean formalization covers the near-linear cycle theorem; the paper’s construction of examples with a linear gap is outside its scope.
 
 ## Manuscript version and scope
 
@@ -66,6 +101,15 @@ the explicit quotient-chain assertion in Lemma 6.3.
 
 ## Verification
 
+The theorem is registered as
+[PALOMAR-2026-10-27-000007, version 1](https://palomar-registry.org/entry?id=PALOMAR-2026-10-27-000007&version=1),
+for repository commit `16f43c7731a2d973e989c5e9006b62088dd3068d`. The
+[registered mechanical report](https://data.palomar-registry.org/evidence/PALOMAR-2026-10-27-000007-v1/d52cbc19486ae6340e16fb43e0c3f105c37b0ce7b7fdfd3b4f39a2e9bc4c1769/mechanical-report.json)
+records a pass for `DirectedCycles.nearly_linear_directed_cycles`: Lean's
+kernel and the independent NanoDa and Con-Ron checkers accepted the proof.
+Palomar's editorial review is automated. The registered source is that exact
+commit, not the current `main` branch or the earlier local certificate below.
+
 The [published certificate](directed-cycles-lean/verification/certificate.json)
 records a successful fresh Lean kernel replay of the main theorem and its
 dependency closure on **24 October 2026**. A separate
@@ -80,6 +124,25 @@ Replay uses Lean's own kernel. The certificate records the verification;
 the source and pinned dependencies let readers reproduce it.
 
 ## Reproduce the verification
+
+To build the **Palomar-registered snapshot**, install [elan](https://github.com/leanprover/elan)
+and Git, then run:
+
+```sh
+git clone https://github.com/methuku-git-hub/Nearly-linear-directed-cycles-in-vertex-transitive-digraphs.git
+cd Nearly-linear-directed-cycles-in-vertex-transitive-digraphs
+git checkout 16f43c7731a2d973e989c5e9006b62088dd3068d
+cd directed-cycles-lean
+lake exe cache get
+lake build
+lake build Palomar
+```
+
+The registered snapshot pins Lean 4.35.0 and its dependencies. The optional
+cache command downloads available Mathlib artifacts. A local build does not
+replace Palomar's recorded mechanical verification. To reproduce the **current
+`main` branch's earlier local certificate**, instead follow the separate
+instructions below; that snapshot pins Lean 4.34.0.
 
 Install Git, Python 3, and [elan](https://github.com/leanprover/elan), with
 `lean` and `lake` on your PATH. Lean 4.34.0 and all library revisions are pinned
