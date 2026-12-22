@@ -4,6 +4,8 @@
 
 **First publicly released: 24 October 2026**
 
+[Paper page and abstract](https://methuku-git-hub.github.io/papers/vertex-transitive-digraphs/) · [PALOMAR-2026-10-27-000007 v1](https://palomar-registry.org/entry?id=PALOMAR-2026-10-27-000007&version=1)
+
 [Manuscript snapshot](directed-cycles-lean/manuscript/source.tex) ·
 [Lean proof](directed-cycles-lean/DirectedCycles/Theorem15.lean) ·
 [Download](https://github.com/methuku-git-hub/Nearly-linear-directed-cycles-in-vertex-transitive-digraphs/releases/tag/v1.0.1) ·
